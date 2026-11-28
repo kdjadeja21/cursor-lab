@@ -9,11 +9,11 @@ type Daily = {
 };
 
 export const daily: Daily = {
-  updated: "2026-11-27T22:22:00+05:30",
-  tip: "Pin your build or lint command in .cursor/rules so every Agent run uses the same verification steps.",
+  updated: "2026-11-28T22:38:00+05:30",
+  tip: "Start an Agent task from a failing test name so the fix stays scoped to one behavior.",
   model: {
     name: "Gemini 4 Hydrogen",
     price: "$1.50 / $7.50",
-    why: "Still $1.50/$7.50; Carbon jumps Dec 1, but Hydrogen holds this rate.",
+    why: "Carbon's $2/$10 intro ends Nov 30; Hydrogen's $1.50/$7.50 does not.",
   },
 };
