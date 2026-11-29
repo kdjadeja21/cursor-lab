@@ -4,6 +4,7 @@ export type TvErrorCode =
   | "INVALID_CODE"
   | "INVALID_KEY"
   | "INVALID_APP"
+  | "INVALID_TEXT"
   | "BAD_CODE"
   | "NOT_PAIRED"
   | "NOT_AWAITING_CODE"

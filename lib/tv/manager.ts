@@ -1,6 +1,6 @@
 import { AndroidRemote, RemoteDirection, RemoteKeyCode } from "androidtv-remote";
 import { TvError } from "./errors";
-import { TV_APPS, TV_KEYS, type TvApp, type TvKey } from "./keys";
+import { TV_APPS, TV_KEYS, charToKeycodeName, type TvApp, type TvKey } from "./keys";
 import { deleteSavedTv, readSavedTv, writeSavedTv, type SavedTv } from "./storage";
 
 const SERVICE_NAME = "TV Remote Web";
@@ -9,6 +9,7 @@ const REMOTE_PORT = 6466;
 const CODE_PROMPT_TIMEOUT_MS = 15_000;
 const PAIR_FINISH_TIMEOUT_MS = 20_000;
 const RECONNECT_TIMEOUT_MS = 6_000;
+const TEXT_KEY_DELAY_MS = 35;
 
 type Phase = "idle" | "pairing" | "awaiting_code" | "connecting" | "ready";
 
@@ -92,6 +93,7 @@ class TvManager {
   private phase: Phase = "idle";
   private lastError: string | null = null;
   private opChain: Promise<unknown> = Promise.resolve();
+  private textChain: Promise<unknown> = Promise.resolve();
 
   /** Serialise state-changing operations (connect/pair/disconnect). */
   private exclusive<T>(fn: () => Promise<T>): Promise<T> {
@@ -233,6 +235,32 @@ class TvManager {
     }
     const session = await this.ensureReady();
     this.write(() => session.remote.sendKey(code, RemoteDirection.SHORT));
+  }
+
+  /** Types text as key presses, one at a time, never interleaving with other text. */
+  sendText(text: string, submit: boolean): Promise<void> {
+    const run = this.textChain.then(() => this.typeText(text, submit));
+    this.textChain = run.catch(() => {});
+    return run;
+  }
+
+  private async typeText(text: string, submit: boolean): Promise<void> {
+    const names = [...text].map((char) => {
+      const name = charToKeycodeName(char);
+      if (!name) throw new TvError("INVALID_TEXT", `Cannot type the character "${char}".`, 400);
+      return name;
+    });
+    if (submit) names.push(TV_KEYS.ENTER);
+    const session = await this.ensureReady();
+    for (const name of names) {
+      const code = RemoteKeyCode[name];
+      if (typeof code !== "number") {
+        throw new TvError("INTERNAL", `Key ${name} is not supported by the TV library.`, 500);
+      }
+      if (session.stale || !socketOpen(session)) throw unreachable(session.host);
+      this.write(() => session.remote.sendKey(code, RemoteDirection.SHORT));
+      await new Promise((resolve) => setTimeout(resolve, TEXT_KEY_DELAY_MS));
+    }
   }
 
   async sendPower(): Promise<void> {

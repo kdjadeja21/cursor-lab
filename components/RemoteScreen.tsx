@@ -5,6 +5,7 @@ import { ApiError, tvApi, type TvStatusResponse } from "@/lib/client/api";
 import { buzz } from "@/lib/client/haptics";
 import type { TvApp, TvKey } from "@/lib/tv/keys";
 import { Dpad } from "./Dpad";
+import { TextEntry } from "./TextEntry";
 import { PressButton } from "./PressButton";
 import {
   BackIcon,
@@ -143,13 +144,16 @@ export function RemoteScreen({ status, onStatusChange }: RemoteScreenProps) {
       </header>
 
       <Group title="Power and apps">
-        <PressButton label="Power" onPress={power} className={`${roundBtn} bg-red-600/90 ring-red-500/50`}>
+        <PressButton label="Power" onPress={power} className={`${roundBtn} shrink-0 bg-red-600/90 ring-red-500/50`}>
           <PowerIcon />
         </PressButton>
-        <PressButton label="Launch YouTube" onPress={() => launch("youtube")} className={`${pillBtn} font-semibold text-red-400`}>
+        <PressButton label="Live TV" onPress={() => sendKey("LIVE_TV")} className={`${pillBtn} min-w-0 text-sm font-semibold text-sky-300`}>
+          Live TV
+        </PressButton>
+        <PressButton label="Launch YouTube" onPress={() => launch("youtube")} className={`${pillBtn} min-w-0 text-sm font-semibold text-red-400`}>
           YouTube
         </PressButton>
-        <PressButton label="Launch Netflix" onPress={() => launch("netflix")} className={`${pillBtn} font-semibold text-red-500`}>
+        <PressButton label="Launch Netflix" onPress={() => launch("netflix")} className={`${pillBtn} min-w-0 text-sm font-semibold text-red-500`}>
           Netflix
         </PressButton>
       </Group>
@@ -203,6 +207,8 @@ export function RemoteScreen({ status, onStatusChange }: RemoteScreenProps) {
           <ForwardIcon />
         </PressButton>
       </Group>
+
+      <TextEntry onKey={sendKey} onError={showError} />
 
       {toast ? (
         <div

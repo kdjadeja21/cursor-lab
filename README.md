@@ -41,7 +41,8 @@ If the page loads but is not interactive in dev mode, check `allowedDevOrigins` 
 - Power, D-pad (with hold-to-repeat), OK, Back, Home, Menu
 - Volume +/- (hold-to-repeat), Mute, Channel up/down
 - Play/Pause, Rewind, Fast-forward
-- YouTube and Netflix quick-launch (via `sendAppLink`)
+- Live TV (sends the TV key) and YouTube / Netflix quick-launch (via `sendAppLink`)
+- Type on TV: enter text in a box on your phone (so you can use your keyboard's dictation and review it), then send it as key presses. Supports a-z (sent lowercase), 0-9, space and `, . - = ; ' / @ + * #`; other characters are rejected. Requires a focused text field on the TV.
 - Haptic feedback (`navigator.vibrate`, Android browsers), press animations, error toasts
 - Desktop keyboard: arrow keys = D-pad, Enter = OK, Esc/Backspace = Back
 
@@ -54,6 +55,7 @@ If the page loads but is not interactive in dev mode, check `allowedDevOrigins` 
 | `GET /api/tv/status` | | `{ paired, connected, host, phase, lastError }` |
 | `POST /api/tv/key` | `{ "key": "VOLUME_UP" }` | Short key press; key must be whitelisted (`lib/tv/keys.ts`). |
 | `POST /api/tv/power` | | Sends the power key. |
+| `POST /api/tv/text` | `{ "text": "stranger things", "submit": true }` | Types text as key presses (max 200 chars); `submit` presses Enter at the end. |
 | `POST /api/tv/app` | `{ "app": "youtube" \| "netflix" }` | Launches an app link. |
 | `POST /api/tv/disconnect` | `{ "forget": true }` (optional) | Drops the connection; `forget` also deletes the saved pairing. |
 

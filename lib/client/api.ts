@@ -44,6 +44,8 @@ export const tvApi = {
   pair: (code: string) => call<unknown>("/api/tv/pair", { method: "POST", body: { code } }),
   key: (key: TvKey) => call<unknown>("/api/tv/key", { method: "POST", body: { key } }),
   power: () => call<unknown>("/api/tv/power", { method: "POST" }),
+  text: (text: string, submit: boolean) =>
+    call<unknown>("/api/tv/text", { method: "POST", body: { text, submit } }),
   app: (app: TvApp) => call<unknown>("/api/tv/app", { method: "POST", body: { app } }),
   disconnect: (forget: boolean) =>
     call<unknown>("/api/tv/disconnect", { method: "POST", body: { forget } }),

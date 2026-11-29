@@ -16,6 +16,9 @@ export const TV_KEYS = {
   PLAY_PAUSE: "KEYCODE_MEDIA_PLAY_PAUSE",
   REWIND: "KEYCODE_MEDIA_REWIND",
   FAST_FORWARD: "KEYCODE_MEDIA_FAST_FORWARD",
+  LIVE_TV: "KEYCODE_TV",
+  BACKSPACE: "KEYCODE_DEL",
+  ENTER: "KEYCODE_ENTER",
 } as const;
 
 export type TvKey = keyof typeof TV_KEYS;
@@ -34,4 +37,36 @@ export type TvApp = keyof typeof TV_APPS;
 
 export function isTvApp(value: unknown): value is TvApp {
   return typeof value === "string" && Object.hasOwn(TV_APPS, value);
+}
+
+const PUNCTUATION_KEYCODES: Readonly<Record<string, string>> = {
+  " ": "KEYCODE_SPACE",
+  ",": "KEYCODE_COMMA",
+  ".": "KEYCODE_PERIOD",
+  "-": "KEYCODE_MINUS",
+  "=": "KEYCODE_EQUALS",
+  ";": "KEYCODE_SEMICOLON",
+  "'": "KEYCODE_APOSTROPHE",
+  "/": "KEYCODE_SLASH",
+  "@": "KEYCODE_AT",
+  "+": "KEYCODE_PLUS",
+  "*": "KEYCODE_STAR",
+  "#": "KEYCODE_POUND",
+};
+
+/**
+ * RemoteKeyCode name for a typed character, or null when it cannot be typed.
+ * Letters are sent lowercase (there is no shift key in the protocol).
+ */
+export function charToKeycodeName(char: string): string | null {
+  if (/^[a-z]$/i.test(char)) return `KEYCODE_${char.toUpperCase()}`;
+  if (/^[0-9]$/.test(char)) return `KEYCODE_${char}`;
+  return Object.hasOwn(PUNCTUATION_KEYCODES, char) ? PUNCTUATION_KEYCODES[char] : null;
+}
+
+export const MAX_TEXT_LENGTH = 200;
+
+/** Distinct characters in `text` that cannot be typed. */
+export function unsupportedChars(text: string): string[] {
+  return [...new Set([...text].filter((char) => charToKeycodeName(char) === null))];
 }
