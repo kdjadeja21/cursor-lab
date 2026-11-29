@@ -93,7 +93,7 @@ class TvManager {
   private phase: Phase = "idle";
   private lastError: string | null = null;
   private opChain: Promise<unknown> = Promise.resolve();
-  private textChain: Promise<unknown> = Promise.resolve();
+  private textChain: Promise<unknown> | undefined;
 
   /** Serialise state-changing operations (connect/pair/disconnect). */
   private exclusive<T>(fn: () => Promise<T>): Promise<T> {
@@ -239,7 +239,7 @@ class TvManager {
 
   /** Types text as key presses, one at a time, never interleaving with other text. */
   sendText(text: string, submit: boolean): Promise<void> {
-    const run = this.textChain.then(() => this.typeText(text, submit));
+    const run = (this.textChain ?? Promise.resolve()).then(() => this.typeText(text, submit));
     this.textChain = run.catch(() => {});
     return run;
   }
@@ -381,6 +381,16 @@ declare global {
 }
 
 export function getTvManager(): TvManager {
-  globalThis.__tvManager ??= new TvManager();
-  return globalThis.__tvManager;
+  const existing = globalThis.__tvManager;
+  if (!existing) {
+    globalThis.__tvManager = new TvManager();
+    return globalThis.__tvManager;
+  }
+  // After a hot reload the surviving instance still has the old class's methods (and old
+  // closed-over key tables). Re-point it at the current class so new code is used while the
+  // live connection and pairing state are kept.
+  if (Object.getPrototypeOf(existing) !== TvManager.prototype) {
+    Object.setPrototypeOf(existing, TvManager.prototype);
+  }
+  return existing;
 }
