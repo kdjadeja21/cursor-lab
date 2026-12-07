@@ -9,11 +9,11 @@ type Daily = {
 };
 
 export const daily: Daily = {
-  updated: "2026-12-03T21:13:00+05:30",
-  tip: "Add noisy build output paths to .cursorignore before Agent searches so context stays on source.",
+  updated: "2026-12-07T18:31:00+05:30",
+  tip: "Keep long system prompts in a rule file and @-mention it instead of pasting each chat.",
   model: {
     name: "Gemini 4 Hydrogen",
     price: "$1.50 / $7.50",
-    why: "List price still $1.50 / $7.50 while Carbon and Argon sit at $4 / $20.",
+    why: "Cheapest Gemini 4 coding tier on Google's page, still with a free API tier.",
   },
 };
