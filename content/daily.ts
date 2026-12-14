@@ -9,11 +9,11 @@ type Daily = {
 };
 
 export const daily: Daily = {
-  updated: "2026-12-12T12:45:00+05:30",
-  tip: "Write the expected error message in your prompt so Agent knows when the fix actually landed.",
+  updated: "2026-12-14T14:30:00+05:30",
+  tip: "After Agent edits env config, restart the dev server before you judge whether it worked.",
   model: {
     name: "Gemini 4 Hydrogen",
     price: "$1.50 / $7.50",
-    why: "Google page today: $1.50 / $7.50, free tier; best Gemini 4 value for coding.",
+    why: "Still $1.50 / $7.50 on Google AI Studio; free tier with 1M context for agents.",
   },
 };
