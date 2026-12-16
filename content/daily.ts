@@ -9,11 +9,11 @@ type Daily = {
 };
 
 export const daily: Daily = {
-  updated: "2026-12-15T10:47:00+05:30",
-  tip: "Use Plan mode for multi-file refactors, then switch to Agent only for the agreed edits.",
+  updated: "2026-12-16T10:35:00+05:30",
+  tip: "Paste a minimal repro into the chat instead of describing the bug in prose.",
   model: {
     name: "Gemini 4 Hydrogen",
     price: "$1.50 / $7.50",
-    why: "$1.50 / $7.50 on Google's page; cheapest Gemini 4 tier for coding agents.",
+    why: "Google list price still $1.50 / $7.50 with free tier; under Carbon at $4 / $20.",
   },
 };
