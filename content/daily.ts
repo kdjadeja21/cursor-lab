@@ -9,11 +9,11 @@ type Daily = {
 };
 
 export const daily: Daily = {
-  updated: "2026-12-17T17:39:00+05:30",
-  tip: "Ask Agent to cite file paths when it claims something exists so you can spot hallucinations fast.",
+  updated: "2026-12-28T21:00:00+05:30",
+  tip: "Lock generated lockfiles out of Agent scope unless you explicitly asked for dependency changes.",
   model: {
     name: "Gemini 4 Hydrogen",
     price: "$1.50 / $7.50",
-    why: "Official rate $1.50 / $7.50 unchanged; free tier and 1M context for agents.",
+    why: "Flat $1.50 / $7.50 list price; no Dec 31 promo cliff unlike Gemini Flash.",
   },
 };
